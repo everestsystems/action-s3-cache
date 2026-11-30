@@ -54,16 +54,10 @@ func main() {
 			log.Printf("No caches found for the following key: %s", action.Key)
 		}
 
-		output, err := os.OpenFile(os.Getenv(gitHubOutputEnv), appendOnly, unusedFileMode)
-		if err != nil {
-			log.Fatal(err)
-		}
-
-		if err := writeOutput(output, cacheHitOutput, strconv.FormatBool(hit)); err != nil {
-			log.Fatal(err)
-		}
-
-		if err := output.Close(); err != nil {
+		outputPath := os.Getenv(gitHubOutputEnv)
+		if outputPath == "" {
+			log.Printf("%s is not set, skipping the %s output", gitHubOutputEnv, cacheHitOutput)
+		} else if err := appendOutput(outputPath, cacheHitOutput, strconv.FormatBool(hit)); err != nil {
 			log.Fatal(err)
 		}
 	case DeleteAction:
