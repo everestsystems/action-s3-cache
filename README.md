@@ -18,7 +18,7 @@ Changes:
 
 ```yml
 - name: Save cache
-  uses: everest/action-s3-cache@v9
+  uses: everest/action-s3-cache@v10
   with:
     action: put
     aws-region: us-east-1 # Or whatever region your bucket was created
@@ -35,7 +35,7 @@ The `cache-hit` output is `true` when a cache was restored for the key and `fals
 ```yml
 - name: Retrieve cache
   id: cache
-  uses: everest/action-s3-cache@v9
+  uses: everest/action-s3-cache@v10
   with:
     action: get
     aws-region: us-east-1
@@ -47,7 +47,7 @@ The `cache-hit` output is `true` when a cache was restored for the key and `fals
 
 ```yml
 - name: Clear cache
-  uses: everest/action-s3-cache@v9
+  uses: everest/action-s3-cache@v10
   with:
     action: delete
     aws-region: us-east-1
@@ -64,7 +64,7 @@ See the AWS SDK guide on [data integrity protections](https://docs.aws.amazon.co
 
 ```yml
 - name: Save cache
-  uses: everest/action-s3-cache@v9
+  uses: everest/action-s3-cache@v10
   env:
     AWS_REQUEST_CHECKSUM_CALCULATION: when_required
   with:
@@ -88,7 +88,7 @@ The following example shows a simple pipeline using S3 Cache GitHub Action:
 
 - name: Retrieve cache
   id: cache
-  uses: everest/action-s3-cache@v9
+  uses: everest/action-s3-cache@v10
   with:
     action: get
     aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
@@ -102,7 +102,7 @@ The following example shows a simple pipeline using S3 Cache GitHub Action:
 
 - name: Save cache
   if: steps.cache.outputs.cache-hit != 'true'
-  uses: everest/action-s3-cache@v9
+  uses: everest/action-s3-cache@v10
   with:
     action: put
     aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
